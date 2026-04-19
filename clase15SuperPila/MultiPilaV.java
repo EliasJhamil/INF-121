@@ -1,0 +1,77 @@
+public class MultiPilaV {
+    private int np;
+    private PilaV p[]=new PilaV[30];
+    
+    MultiPilaV()
+    {
+        for(int i=1;i<=29;i++)
+            p[i]=new PilaV();
+    }
+
+    public int getNp() {
+        return np;
+    }
+
+    public void setNpv(int np) {
+        this.np = np;
+    }
+    int nroelem(int i)
+    {
+	return (p[i].nroelem());
+    }
+
+    boolean esvacia (int i)
+    {
+	if (p [i].esvacia ())
+	    return true;
+	return false;
+    }
+
+
+    boolean esllena (int i)
+    {
+	if (p [i].esllena ())
+	    return true;
+	return false;
+    }
+    
+    void adicionarv (int i, Verdura elem)
+    {
+	if (!p [i].esllena ())
+	    p [i].adicionar (elem);
+	else
+	    System.out.print ("Pila " + i + " esta llena");
+    }
+
+
+    Verdura eliminar (int i)
+    {
+	Verdura e = null;
+	if (!p [i].esvacia ())
+	    e = p [i].eliminar ();
+	else
+	    System.out.print ("Pila " + i + " esta vacia");
+	return e;
+    }
+
+    void mostrar ()
+    {
+	int i;
+	for (i = 1 ; i <= np ; i++)
+	{
+	    System.out.println ("\n\nVerduras Pila " + i + " ");
+	    p [i].mostrar ();
+	}
+    }
+
+    void vaciar(int i, PilaV a )
+    {
+    	p[i].vaciar(a);
+    }
+    void vaciar(int i , int j)
+    {
+        p[i].vaciar(p[j]);
+    }
+}
+
+
